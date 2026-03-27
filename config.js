@@ -145,7 +145,7 @@ function animateNumber(element, start, end, duration) {
     requestAnimationFrame(update);
 }
 
-// ========== PERSISTENT COMMENTS SYSTEM ==========
+// ========== PERSISTENT COMMENTS SYSTEM (FIXED) ==========
 function initCommentsSystem() {
     const commentsList = document.getElementById('commentsList');
     const submitBtn = document.getElementById('submitCommentBtn');
@@ -237,7 +237,11 @@ function initCommentsSystem() {
     
     // Handle submit button click
     if (submitBtn) {
-        submitBtn.addEventListener('click', () => {
+        // Remove any existing event listeners to prevent duplicates
+        const newSubmitBtn = submitBtn.cloneNode(true);
+        submitBtn.parentNode.replaceChild(newSubmitBtn, submitBtn);
+        
+        newSubmitBtn.addEventListener('click', () => {
             const author = authorInput ? authorInput.value : '';
             const content = contentInput ? contentInput.value : '';
             
@@ -253,7 +257,8 @@ function initCommentsSystem() {
         contentInput.addEventListener('keydown', (e) => {
             if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
                 e.preventDefault();
-                if (submitBtn) submitBtn.click();
+                const submit = document.getElementById('submitCommentBtn');
+                if (submit) submit.click();
             }
         });
     }
