@@ -1,18 +1,20 @@
-// script.js - Professional Interactive Features (Local Only - No External APIs)
-// All data is stored locally, no external API calls
+// script.js - Professional Interactive Features (Local Storage Persistence)
+// Comments and visitor count are saved permanently in localStorage
 
 document.addEventListener('DOMContentLoaded', () => {
     initCustomCursor();
     initActiveNavLinks();
     initDiscordProfileLocal();
-    initVisitorCounter();
-    initCommentsSystem();
+    initVisitorCounter();      // Persistent visitor counter
+    initCommentsSystem();      // Persistent comments system
     initSkillCardsAnimation();
     initServiceCardsTooltip();
     initScrollReveal();
     initParticles();
     initTypingEffect();
     initHoverGlowEffect();
+    initCopyEmailButton();
+    initInspireButton();
 });
 
 function initCustomCursor() {
@@ -33,7 +35,7 @@ function initCustomCursor() {
         });
         el.addEventListener('mouseleave', () => {
             cursor.style.transform = 'translate(-50%, -50%) scale(1)';
-            cursor.style.background = '#a259ff';
+            cursor.style.background = '#3b82f6';
             cursor.style.mixBlendMode = 'normal';
         });
     });
@@ -92,47 +94,92 @@ function initDiscordProfileLocal() {
     if (dateSpan) dateSpan.textContent = 'January 2023';
 }
 
+// ========== PERSISTENT VISITOR COUNTER ==========
 function initVisitorCounter() {
     const counterSpan = document.getElementById('visitorCount');
     if (!counterSpan) return;
     
-    localStorage.removeItem('visitorCount');
-    sessionStorage.removeItem('hasVisited');
+    // Get stored visitor count or initialize to 0
+    let visitorCount = localStorage.getItem('portfolioVisitorCount');
     
-    let count = 0;
-    localStorage.setItem('visitorCount', count);
+    if (visitorCount === null) {
+        visitorCount = 0;
+        localStorage.setItem('portfolioVisitorCount', visitorCount);
+    } else {
+        visitorCount = parseInt(visitorCount);
+    }
     
-    animateNumber(counterSpan, 0, count, 1000);
+    // Check if this session has already been counted
+    const hasVisitedThisSession = sessionStorage.getItem('hasVisitedThisSession');
+    
+    if (!hasVisitedThisSession) {
+        // New visit: increment counter
+        visitorCount++;
+        localStorage.setItem('portfolioVisitorCount', visitorCount);
+        sessionStorage.setItem('hasVisitedThisSession', 'true');
+    }
+    
+    // Display the count with animation
+    animateNumber(counterSpan, 0, visitorCount, 800);
 }
 
 function animateNumber(element, start, end, duration) {
     const range = end - start;
     const increment = range / (duration / 16);
     let current = start;
+    const startTime = performance.now();
     
-    const timer = setInterval(() => {
-        current += increment;
-        if (current >= end) {
-            element.textContent = Math.floor(end);
-            clearInterval(timer);
+    function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        const value = Math.floor(start + (range * progress));
+        element.textContent = value;
+        
+        if (progress < 1) {
+            requestAnimationFrame(update);
         } else {
-            element.textContent = Math.floor(current);
+            element.textContent = end;
         }
-    }, 16);
+    }
+    
+    requestAnimationFrame(update);
 }
 
+// ========== PERSISTENT COMMENTS SYSTEM ==========
 function initCommentsSystem() {
     const commentsList = document.getElementById('commentsList');
-    const commentForm = document.getElementById('commentForm');
+    const submitBtn = document.getElementById('submitCommentBtn');
+    const authorInput = document.getElementById('commentAuthor');
+    const contentInput = document.getElementById('commentContent');
     const statusSpan = document.getElementById('commentsStatus');
     
     if (!commentsList) return;
     
+    // Load comments from localStorage
     let comments = [];
     
     function loadComments() {
-        localStorage.setItem('portfolioComments', JSON.stringify([]));
-        comments = [];
+        const storedComments = localStorage.getItem('portfolioComments');
+        if (storedComments) {
+            comments = JSON.parse(storedComments);
+        } else {
+            // Default comments for initial display
+            comments = [
+                {
+                    id: Date.now() - 86400000,
+                    author: 'Alex',
+                    content: 'Amazing portfolio! Love the design 💙',
+                    date: new Date(Date.now() - 86400000).toISOString()
+                },
+                {
+                    id: Date.now() - 7200000,
+                    author: 'Taylor',
+                    content: 'Great work! The UI is stunning ✨',
+                    date: new Date(Date.now() - 7200000).toISOString()
+                }
+            ];
+            localStorage.setItem('portfolioComments', JSON.stringify(comments));
+        }
         renderComments();
     }
     
@@ -140,11 +187,14 @@ function initCommentsSystem() {
         if (!commentsList) return;
         
         if (comments.length === 0) {
-            commentsList.innerHTML = '<li style="text-align:center; color:#6e6e86;">✨ No comments yet. Be the first! ✨</li>';
+            commentsList.innerHTML = '<li style="text-align:center; color:#7c85a6; padding:20px;">✨ No comments yet. Be the first! ✨</li>';
             return;
         }
         
-        commentsList.innerHTML = comments.slice().reverse().map(comment => `
+        // Show newest comments first (reverse order)
+        const sortedComments = [...comments].reverse();
+        
+        commentsList.innerHTML = sortedComments.map(comment => `
             <li class="comment-item" style="animation: fadeInUp 0.3s ease">
                 <div class="comment-header">
                     <span class="comment-author">👤 ${escapeHtml(comment.author)}</span>
@@ -156,12 +206,22 @@ function initCommentsSystem() {
     }
     
     function addComment(author, content) {
+        if (!author.trim() || !content.trim()) {
+            if (statusSpan) {
+                statusSpan.textContent = '⚠️ Please enter both name and message.';
+                statusSpan.style.color = '#ff6b6b';
+                setTimeout(() => { if(statusSpan) statusSpan.textContent = ''; }, 3000);
+            }
+            return false;
+        }
+        
         const newComment = {
             id: Date.now(),
-            author: author.trim(),
-            content: content.trim(),
+            author: author.trim().substring(0, 50),
+            content: content.trim().substring(0, 500),
             date: new Date().toISOString()
         };
+        
         comments.push(newComment);
         localStorage.setItem('portfolioComments', JSON.stringify(comments));
         renderComments();
@@ -169,32 +229,36 @@ function initCommentsSystem() {
         if (statusSpan) {
             statusSpan.textContent = '✅ Comment added successfully!';
             statusSpan.style.color = '#4caf50';
-            setTimeout(() => { 
-                if(statusSpan) statusSpan.textContent = ''; 
-            }, 3000);
+            setTimeout(() => { if(statusSpan) statusSpan.textContent = ''; }, 3000);
         }
+        
+        return true;
     }
     
-    if (commentForm) {
-        commentForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const authorInput = document.getElementById('commentAuthor');
-            const contentInput = document.getElementById('commentContent');
+    // Handle submit button click
+    if (submitBtn) {
+        submitBtn.addEventListener('click', () => {
+            const author = authorInput ? authorInput.value : '';
+            const content = contentInput ? contentInput.value : '';
             
-            if (!authorInput.value.trim() || !contentInput.value.trim()) {
-                if (statusSpan) {
-                    statusSpan.textContent = '⚠️ Please fill in both fields.';
-                    statusSpan.style.color = '#ff6b6b';
-                }
-                return;
+            if (addComment(author, content)) {
+                if (authorInput) authorInput.value = '';
+                if (contentInput) contentInput.value = '';
             }
-            
-            addComment(authorInput.value, contentInput.value);
-            authorInput.value = '';
-            contentInput.value = '';
         });
     }
     
+    // Allow Enter key in textarea to submit (Ctrl+Enter or Cmd+Enter)
+    if (contentInput) {
+        contentInput.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                if (submitBtn) submitBtn.click();
+            }
+        });
+    }
+    
+    // Load existing comments on init
     loadComments();
 }
 
@@ -213,6 +277,7 @@ function formatDate(isoString) {
     if (days === 0) return 'Today';
     if (days === 1) return 'Yesterday';
     if (days < 7) return `${days} days ago`;
+    if (days < 30) return `${Math.floor(days / 7)} weeks ago`;
     return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
@@ -224,6 +289,7 @@ function initSkillCardsAnimation() {
                 entry.target.style.opacity = '1';
                 entry.target.style.transform = 'translateY(0)';
                 entry.target.style.transition = 'all 0.5s ease';
+                observer.unobserve(entry.target);
             }
         });
     }, { threshold: 0.2 });
@@ -237,21 +303,52 @@ function initSkillCardsAnimation() {
 
 function initServiceCardsTooltip() {
     const cards = document.querySelectorAll('.service-card');
-    cards.forEach(card => {
-        const title = card.getAttribute('data-title');
-        if (title) {
-            card.setAttribute('title', `✨ Click to learn more about ${title} ✨`);
-            card.addEventListener('click', () => {
-                const ripple = document.createElement('span');
-                ripple.classList.add('ripple');
-                card.appendChild(ripple);
-                setTimeout(() => ripple.remove(), 500);
-                
-                alert(`🔧 ${title}\n\nContact me for professional services!\n📧 Email: your-email@example.com\n💬 Discord: .only999`);
-            });
-        }
+    cards.forEach((card, index) => {
+        const titles = ['Web Development', 'SEO & Performance', 'Cloud Solutions'];
+        const title = titles[index] || 'Service';
+        card.setAttribute('data-title', title);
+        card.addEventListener('click', () => {
+            // Ripple effect
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple');
+            ripple.style.position = 'absolute';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'rgba(59, 130, 246, 0.4)';
+            ripple.style.transform = 'scale(0)';
+            ripple.style.animation = 'ripple 0.6s linear';
+            ripple.style.pointerEvents = 'none';
+            card.style.position = 'relative';
+            card.style.overflow = 'hidden';
+            card.appendChild(ripple);
+            
+            const rect = card.getBoundingClientRect();
+            const x = rect.width / 2;
+            const y = rect.height / 2;
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.style.width = '100px';
+            ripple.style.height = '100px';
+            ripple.style.marginLeft = '-50px';
+            ripple.style.marginTop = '-50px';
+            
+            setTimeout(() => ripple.remove(), 600);
+            
+            alert(`🔧 ${title}\n\nContact me for professional services!\n📧 Email: nexus@devstudio.com\n💬 Discord: nexus.dev`);
+        });
     });
 }
+
+// Add ripple animation to styles dynamically
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes ripple {
+        to {
+            transform: scale(4);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);
 
 function initScrollReveal() {
     const elements = document.querySelectorAll('.content-card, .skill-card, .service-card, .project-card, .stats');
@@ -260,6 +357,7 @@ function initScrollReveal() {
             if (entry.isIntersecting) {
                 entry.target.style.opacity = '1';
                 entry.target.style.transform = 'translateY(0)';
+                observer.unobserve(entry.target);
             }
         });
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
@@ -273,23 +371,25 @@ function initScrollReveal() {
 }
 
 function initParticles() {
-    const particlesDiv = document.getElementById('particles');
+    const particlesDiv = document.querySelector('.particles');
     if (!particlesDiv) return;
     
-    particlesDiv.innerHTML = '';
+    // Clear existing particles (keep the pseudo-elements)
+    const existingParticles = particlesDiv.querySelectorAll('.dynamic-particle');
+    existingParticles.forEach(p => p.remove());
     
-    for (let i = 0; i < 80; i++) {
+    for (let i = 0; i < 60; i++) {
         const particle = document.createElement('div');
-        particle.classList.add('particle');
+        particle.classList.add('dynamic-particle');
         particle.style.position = 'absolute';
-        particle.style.width = Math.random() * 4 + 1 + 'px';
+        particle.style.width = Math.random() * 3 + 1 + 'px';
         particle.style.height = particle.style.width;
-        particle.style.background = `rgba(162, 89, 255, ${Math.random() * 0.4 + 0.1})`;
+        particle.style.background = `rgba(59, 130, 246, ${Math.random() * 0.3 + 0.1})`;
         particle.style.borderRadius = '50%';
         particle.style.left = Math.random() * 100 + '%';
         particle.style.top = Math.random() * 100 + '%';
-        particle.style.animation = `floatParticle ${Math.random() * 25 + 15}s linear infinite`;
-        particle.style.animationDelay = Math.random() * 20 + 's';
+        particle.style.animation = `floatParticle ${Math.random() * 20 + 10}s linear infinite`;
+        particle.style.animationDelay = Math.random() * 15 + 's';
         particle.style.pointerEvents = 'none';
         particlesDiv.appendChild(particle);
     }
@@ -299,17 +399,19 @@ function initTypingEffect() {
     const subtitle = document.querySelector('.profile-subtitle');
     if (!subtitle) return;
     
-    const texts = ['Bots & Web Developer', 'UI/UX Designer', 'Discord Bot Creator', 'Full Stack Developer'];
+    const originalText = subtitle.textContent;
+    const texts = ['🚀 Full Stack Architect', '✨ UI/UX Enthusiast', '💻 Discord Bot Creator', '⚡ Open Source Contributor', '🎨 Creative Developer'];
     let index = 0;
     
     setInterval(() => {
         index = (index + 1) % texts.length;
         subtitle.style.opacity = '0';
+        subtitle.style.transition = 'opacity 0.3s ease';
         setTimeout(() => {
             subtitle.textContent = texts[index];
             subtitle.style.opacity = '1';
         }, 300);
-    }, 3000);
+    }, 3500);
 }
 
 function initHoverGlowEffect() {
@@ -318,15 +420,67 @@ function initHoverGlowEffect() {
     cards.forEach(card => {
         card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            card.style.setProperty('--mouse-x', `${x}%`);
+            card.style.setProperty('--mouse-y', `${y}%`);
         });
     });
 }
 
+function initCopyEmailButton() {
+    const copyBtn = document.getElementById('copyEmailBtn');
+    if (!copyBtn) return;
+    
+    copyBtn.addEventListener('click', async () => {
+        const email = 'nexus@devstudio.com';
+        try {
+            await navigator.clipboard.writeText(email);
+            const originalText = copyBtn.innerHTML;
+            copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+            setTimeout(() => {
+                copyBtn.innerHTML = originalText;
+            }, 2000);
+        } catch (err) {
+            alert('Could not copy email. You can manually copy: ' + email);
+        }
+    });
+}
+
+function initInspireButton() {
+    const inspireBtn = document.getElementById('visitBtn');
+    if (!inspireBtn) return;
+    
+    const messages = [
+        '✨ You are amazing! Keep coding! ✨',
+        '🚀 Every great developer was once a beginner! 🚀',
+        '💡 Innovation distinguishes between a leader and a follower. 💡',
+        '🎯 Stay focused and keep pushing boundaries! 🎯',
+        '🌟 Your potential is endless! 🌟'
+    ];
+    
+    inspireBtn.addEventListener('click', () => {
+        const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+        const statusSpan = document.getElementById('commentsStatus');
+        if (statusSpan) {
+            statusSpan.textContent = randomMessage;
+            statusSpan.style.color = '#3b82f6';
+            statusSpan.style.background = 'rgba(59, 130, 246, 0.1)';
+            statusSpan.style.padding = '8px 16px';
+            statusSpan.style.borderRadius = '40px';
+            statusSpan.style.display = 'inline-block';
+            setTimeout(() => {
+                statusSpan.textContent = '';
+                statusSpan.style.background = '';
+                statusSpan.style.padding = '';
+            }, 3000);
+        } else {
+            alert(randomMessage);
+        }
+    });
+}
+
+// Smooth scroll for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
         const href = this.getAttribute('href');
@@ -343,6 +497,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
+// Page load animation
 window.addEventListener('load', () => {
     document.body.style.opacity = '0';
     document.body.style.transition = 'opacity 0.5s ease';
