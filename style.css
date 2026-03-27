@@ -306,54 +306,6 @@ body {
     }
 }
 
-.floating-shapes {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-}
-
-.shape {
-    position: absolute;
-    background: rgba(59, 130, 246, 0.2);
-    border-radius: 50%;
-    animation: float 6s infinite ease-in-out;
-}
-
-.shape-1 {
-    width: 20px;
-    height: 20px;
-    top: -10px;
-    right: 0;
-    animation-delay: 0s;
-}
-
-.shape-2 {
-    width: 12px;
-    height: 12px;
-    bottom: 10px;
-    left: 0;
-    animation-delay: 1s;
-}
-
-.shape-3 {
-    width: 8px;
-    height: 8px;
-    top: 30px;
-    right: -15px;
-    background: var(--accent-secondary);
-    animation-delay: 0.5s;
-    border-radius: 2px;
-}
-
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0) translateX(0);
-    }
-    50% {
-        transform: translateY(-10px) translateX(5px);
-    }
-}
-
 .profile-name {
     font-size: 2.2rem;
     font-weight: 800;
@@ -390,11 +342,6 @@ body {
     background: rgba(255, 255, 255, 0.05);
     color: var(--text-secondary);
     transition: var(--transition);
-}
-
-.social-links a svg {
-    width: 22px;
-    height: 22px;
 }
 
 .social-links a:hover {
@@ -559,238 +506,7 @@ body {
     color: var(--text-muted);
 }
 
-/* Discord Card */
-.discord-card {
-    background: #0f1425;
-    border-radius: 28px;
-    overflow: hidden;
-    box-shadow: var(--shadow-md);
-}
-
-.discord-banner-neon {
-    position: relative;
-    height: 120px;
-    background: linear-gradient(135deg, #1a2340, #0f1425);
-    overflow: hidden;
-}
-
-.banner-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.7;
-}
-
-.neon-eyes {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 20% 40%, rgba(59, 130, 246, 0.3), transparent 70%);
-    pointer-events: none;
-}
-
-.discord-card-body {
-    padding: 20px;
-    position: relative;
-    margin-top: -40px;
-}
-
-.discord-content-wrapper {
-    display: flex;
-    gap: 24px;
-    flex-wrap: wrap;
-}
-
-.discord-left-section {
-    position: relative;
-}
-
-.discord-avatar-large {
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    background: var(--gradient-1);
-    padding: 3px;
-    position: relative;
-}
-
-.discord-avatar-large img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-}
-
-.discord-status-large {
-    position: absolute;
-    bottom: 5px;
-    right: 5px;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 3px solid #0f1425;
-}
-
-.online {
-    background: #23a55a;
-}
-
-.discord-right-section {
-    flex: 1;
-}
-
-.discord-username-large {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-}
-
-.discord-username-large h2 {
-    font-size: 1.4rem;
-    font-weight: 700;
-}
-
-.lightning-icon::before {
-    content: '⚡';
-    font-size: 1.2rem;
-}
-
-.discord-badges-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 16px;
-}
-
-.discord-tag-large {
-    color: var(--text-secondary);
-    font-size: 0.85rem;
-}
-
-.discord-custom-tag-large {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    background: rgba(59, 130, 246, 0.2);
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-}
-
-.discord-section-large {
-    margin-top: 16px;
-}
-
-.discord-section-title-large {
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-    color: var(--text-muted);
-    margin-bottom: 6px;
-}
-
-.discord-section-content-large {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-}
-
-.discord-member-since-large {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.85rem;
-}
-
-.discord-member-since-large svg {
-    width: 16px;
-    height: 16px;
-}
-
-/* Skills Grid */
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-    gap: 24px;
-    margin-top: 20px;
-}
-
-.skill-card {
-    text-align: center;
-    padding: 20px 12px;
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 24px;
-    transition: var(--transition);
-    position: relative;
-    overflow: hidden;
-}
-
-.skill-card:hover {
-    transform: translateY(-8px);
-    background: rgba(59, 130, 246, 0.1);
-}
-
-.skill-icon {
-    width: 60px;
-    height: 60px;
-    margin: 0 auto 12px;
-}
-
-.skill-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.5));
-}
-
-.skill-card h3 {
-    font-size: 0.9rem;
-    font-weight: 500;
-}
-
-/* Services Grid */
-.services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 28px;
-}
-
-.service-card {
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 28px;
-    padding: 24px;
-    text-align: center;
-    transition: var(--transition);
-    cursor: pointer;
-}
-
-.service-card:hover {
-    transform: translateY(-8px);
-    background: rgba(59, 130, 246, 0.1);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-}
-
-.service-icon {
-    width: 80px;
-    height: 80px;
-    margin: 0 auto 16px;
-    border-radius: 50%;
-    overflow: hidden;
-}
-
-.service-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.service-card h3 {
-    font-size: 1.1rem;
-    margin-top: 12px;
-}
-
-/* Projects Grid */
-/* Projects Grid - Single Project Premium Design */
+/* Projects Grid - Single Project */
 .projects-grid {
     display: flex;
     justify-content: center;
@@ -804,7 +520,6 @@ body {
     border-radius: 32px;
     overflow: hidden;
     transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-    position: relative;
     max-width: 500px;
     width: 100%;
     margin: 0 auto;
@@ -845,138 +560,60 @@ body {
     line-height: 1.6;
 }
 
-/* Add a cool overlay effect */
-.project-card::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), transparent);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    border-radius: 32px;
+/* Skills Grid */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 24px;
+    margin-top: 20px;
 }
 
-.project-card:hover::after {
-    opacity: 1;
+.skill-card {
+    text-align: center;
+    padding: 20px 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 24px;
+    transition: var(--transition);
 }
 
-/* Project Badge (Optional) */
-.project-badge {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-    padding: 6px 16px;
-    border-radius: 30px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: white;
-    z-index: 2;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+.skill-card:hover {
+    transform: translateY(-8px);
+    background: rgba(59, 130, 246, 0.1);
 }
 
-/* Project Stats */
-.project-stats {
-    display: flex;
-    gap: 20px;
-    padding: 0 24px 24px;
-    border-top: 1px solid rgba(59, 130, 246, 0.2);
-    margin-top: 10px;
-    padding-top: 20px;
-}
-
-.project-stat {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--text-muted);
-    font-size: 0.85rem;
-}
-
-.project-stat svg {
-    width: 18px;
-    height: 18px;
+.skill-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
     color: var(--accent-primary);
 }
 
-/* View Project Button */
-.project-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0 24px 24px;
-    padding: 12px 24px;
-    background: transparent;
-    border: 2px solid var(--accent-primary);
-    border-radius: 40px;
-    color: var(--accent-primary);
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.3s ease;
+/* Services Grid */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 28px;
+}
+
+.service-card {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 28px;
+    padding: 24px;
+    text-align: center;
+    transition: var(--transition);
     cursor: pointer;
 }
 
-.project-button:hover {
-    background: var(--accent-primary);
-    color: white;
-    transform: translateX(5px);
+.service-card:hover {
+    transform: translateY(-8px);
+    background: rgba(59, 130, 246, 0.1);
 }
 
-/* Responsive for Single Project */
-@media (max-width: 768px) {
-    .project-card {
-        max-width: 100%;
-    }
-    
-    .project-card img {
-        height: 220px;
-    }
-    
-    .project-card h3 {
-        font-size: 1.4rem;
-        padding: 20px 20px 10px;
-    }
-    
-    .project-card p {
-        font-size: 0.9rem;
-        padding: 0 20px 20px;
-    }
-    
-    .project-stats {
-        padding: 0 20px 20px;
-        gap: 15px;
-        flex-wrap: wrap;
-    }
-    
-    .project-button {
-        margin: 0 20px 20px;
-        padding: 10px 20px;
-    }
+.service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    color: var(--accent-primary);
 }
 
-@media (max-width: 480px) {
-    .project-card img {
-        height: 180px;
-    }
-    
-    .project-card h3 {
-        font-size: 1.2rem;
-    }
-    
-    .project-stats {
-        flex-direction: column;
-        gap: 10px;
-    }
-    
-    .project-button {
-        width: calc(100% - 40px);
-        justify-content: center;
-    }
-}
 /* About Stats */
 .about-text h3 {
     margin-bottom: 16px;
@@ -1018,85 +655,96 @@ body {
     color: var(--text-muted);
 }
 
-/* Contact Form */
-.contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.form-group label {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--text-secondary);
-}
-
-.form-group input,
-.form-group textarea {
-    background: rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(59, 130, 246, 0.3);
-    border-radius: 16px;
-    padding: 14px 18px;
-    color: var(--text-primary);
-    font-family: inherit;
-    transition: var(--transition);
-}
-
-.form-group input:focus,
-.form-group textarea:focus {
-    outline: none;
-    border-color: var(--accent-primary);
-    box-shadow: 0 0 12px rgba(59, 130, 246, 0.2);
-}
-
-.form-group textarea {
-    min-height: 120px;
-    resize: vertical;
-}
-
-.btn {
-    background: var(--gradient-1);
-    border: none;
-    padding: 14px;
-    border-radius: 40px;
-    color: white;
-    font-weight: 600;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: var(--transition);
-}
-
-.btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
-}
-
-#formStatus {
-    margin-top: 16px;
-    padding: 12px;
-    border-radius: 16px;
+/* Contact Section */
+.contact-card-info {
     text-align: center;
+    padding: 20px 0;
 }
 
-#formStatus.loading {
-    background: rgba(255, 215, 0, 0.2);
-    color: #ffd966;
+.contact-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: rgba(59, 130, 246, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--accent-primary);
 }
 
-#formStatus.success {
-    background: rgba(0, 200, 0, 0.2);
-    color: #4caf50;
+.contact-notice {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    margin-bottom: 12px;
 }
 
-#formStatus.error {
-    background: rgba(255, 0, 0, 0.2);
-    color: #ff6b6b;
+.contact-description {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.btn-discord-contact,
+.btn-owner-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-discord-contact {
+    background: #5865F2;
+    color: white;
+    border: none;
+    text-decoration: none;
+}
+
+.btn-discord-contact:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(88, 101, 242, 0.4);
+}
+
+.btn-owner-contact {
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--accent-primary);
+}
+
+.btn-owner-contact:hover {
+    background: var(--accent-primary);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.contact-info-box {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 24px;
+    padding: 20px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 0;
+    color: var(--text-secondary);
 }
 
 /* Footer */
@@ -1107,146 +755,6 @@ footer {
     font-size: 0.8rem;
     border-top: 1px solid rgba(59, 130, 246, 0.1);
     margin-top: 20px;
-}
-
-/* Responsive - No Hamburger Menu */
-@media (max-width: 900px) {
-    .main-layout {
-        flex-direction: column;
-        padding: 16px;
-    }
-    
-    .sidebar {
-        position: relative;
-        left: 0;
-        width: 100%;
-        max-width: 100%;
-        height: auto;
-        border-radius: 32px;
-        margin-bottom: 20px;
-        overflow-y: visible;
-    }
-    
-    .sidebar-nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-    }
-    
-    .sidebar-link {
-        padding: 10px 16px;
-        font-size: 0.9rem;
-    }
-    
-    .sidebar-profile {
-        margin-bottom: 20px;
-    }
-    
-    .sidebar-avatar {
-        width: 80px;
-        height: 80px;
-    }
-    
-    .sidebar-name {
-        font-size: 1.2rem;
-    }
-    
-    .card-inner {
-        padding: 24px;
-    }
-    
-    .card-title {
-        font-size: 1.6rem;
-    }
-    
-    .discord-content-wrapper {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-    
-    .discord-badges-row {
-        justify-content: center;
-    }
-    
-    .discord-member-since-large {
-        justify-content: center;
-    }
-    
-    /* Hide mobile menu toggle button completely */
-    .mobile-menu-toggle {
-        display: none !important;
-    }
-    
-    /* Remove any overlays */
-    .menu-overlay {
-        display: none !important;
-    }
-}
-
-/* Tablet Styles */
-@media (min-width: 901px) and (max-width: 1200px) {
-    .sidebar {
-        width: 240px;
-    }
-    
-    .card-inner {
-        padding: 28px;
-    }
-}
-
-/* Small Mobile Styles */
-@media (max-width: 480px) {
-    .profile-circle {
-        width: 110px;
-        height: 110px;
-    }
-    
-    .profile-name {
-        font-size: 1.6rem;
-    }
-    
-    .home-actions {
-        flex-direction: column;
-        gap: 12px;
-    }
-    
-    .btn-counter, .visitor-counter {
-        width: 100%;
-        text-align: center;
-    }
-    
-    .skills-grid {
-        grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
-        gap: 16px;
-    }
-    
-    .services-grid, .projects-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .comment-form-row {
-        flex-direction: column;
-    }
-    
-    .comment-submit {
-        padding: 12px;
-    }
-    
-    .stats {
-        flex-direction: column;
-        gap: 12px;
-    }
-    
-    .sidebar-nav {
-        gap: 6px;
-    }
-    
-    .sidebar-link {
-        padding: 8px 12px;
-        font-size: 0.85rem;
-    }
 }
 
 /* Scrollbar */
@@ -1277,564 +785,67 @@ footer {
 
 .content-card {
     animation: fadeInUp 0.6s ease forwards;
-    animation-delay: calc(var(--order, 0) * 0.1s);
 }
 
 /* Ripple Effect */
-.ripple {
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(59, 130, 246, 0.4);
-    transform: scale(0);
-    animation: ripple 0.6s linear;
-    pointer-events: none;
-}
-
 @keyframes ripple {
     to {
         transform: scale(4);
         opacity: 0;
     }
 }
-/* Contact Card Styles */
-.contact-card-info {
-    text-align: center;
-    padding: 20px 0;
-}
 
-.contact-icon-wrapper {
-    width: 80px;
-    height: 80px;
-    margin: 0 auto 20px;
-    background: rgba(59, 130, 246, 0.15);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid var(--accent-primary);
-}
-
-.contact-icon-wrapper svg {
-    width: 48px;
-    height: 48px;
-    color: var(--accent-primary);
-}
-
-.contact-message {
-    margin-bottom: 30px;
-}
-
-.contact-notice {
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: var(--accent-primary);
-    margin-bottom: 12px;
-    background: rgba(59, 130, 246, 0.1);
-    display: inline-block;
-    padding: 8px 20px;
-    border-radius: 30px;
-}
-
-.contact-description {
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    max-width: 500px;
-    margin: 0 auto;
-}
-
-.contact-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 30px;
-}
-
-.btn-discord-contact,
-.btn-owner-contact {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 28px;
-    border-radius: 40px;
-    font-weight: 600;
-    font-size: 0.95rem;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.btn-discord-contact {
-    background: #5865F2;
-    color: white;
-    border: none;
-}
-
-.btn-discord-contact:hover {
-    background: #4752c4;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(88, 101, 242, 0.4);
-}
-
-.btn-owner-contact {
-    background: transparent;
-    color: var(--text-primary);
-    border: 1px solid var(--accent-primary);
-}
-
-.btn-owner-contact:hover {
-    background: var(--accent-primary);
-    color: white;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
-}
-
-.contact-info-box {
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 24px;
-    padding: 20px;
-    margin-top: 10px;
-    border: 1px solid rgba(59, 130, 246, 0.2);
-}
-
-.info-item {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 10px 0;
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-}
-
-.info-icon {
-    font-size: 1.2rem;
-    width: 32px;
-    text-align: center;
-}
-
-.info-text {
-    color: var(--text-secondary);
-}
-
-/* ======================================== */
-/* Professional Contact Card - Premium Design */
-/* ======================================== */
-
-.contact-card-info {
-    text-align: center;
-    padding: 20px 0;
-    position: relative;
-}
-
-/* Animated Background */
-.contact-card-info::before {
-    content: '';
-    position: absolute;
-    top: -20px;
-    left: -20px;
-    right: -20px;
-    bottom: -20px;
-    background: radial-gradient(circle at 30% 50%, rgba(59, 130, 246, 0.05), transparent 70%);
-    pointer-events: none;
-    z-index: 0;
-}
-
-/* Icon Wrapper - Premium */
-.contact-icon-wrapper {
-    width: 100px;
-    height: 100px;
-    margin: 0 auto 25px;
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.1));
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    z-index: 1;
-    animation: pulseGlowContact 2s infinite;
-}
-
-.contact-icon-wrapper::before {
-    content: '';
-    position: absolute;
-    inset: -3px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-    opacity: 0.3;
-    z-index: -1;
-}
-
-.contact-icon-wrapper::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: radial-gradient(circle at center, rgba(59, 130, 246, 0.3), transparent 70%);
-    opacity: 0.5;
-}
-
-.contact-icon-wrapper svg {
-    width: 52px;
-    height: 52px;
-    color: var(--accent-primary);
-    filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.5));
-    animation: floatIcon 3s ease-in-out infinite;
-}
-
-@keyframes pulseGlowContact {
-    0%, 100% {
-        box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.3);
-    }
-    50% {
-        box-shadow: 0 0 0 15px rgba(59, 130, 246, 0.1);
-    }
-}
-
-@keyframes floatIcon {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-5px);
-    }
-}
-
-/* Message Section */
-.contact-message {
-    margin-bottom: 35px;
-    position: relative;
-    z-index: 1;
-}
-
-.contact-notice {
-    font-size: 1.3rem;
-    font-weight: 700;
-    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    margin-bottom: 16px;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 24px;
-    border-radius: 50px;
-    background-color: rgba(59, 130, 246, 0.1);
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(59, 130, 246, 0.2);
-}
-
-.contact-notice::before {
-    content: '📢';
-    font-size: 1.2rem;
-    background: none;
-    -webkit-background-clip: unset;
-    background-clip: unset;
-    color: var(--accent-primary);
-}
-
-.contact-description {
-    color: var(--text-secondary);
-    font-size: 1rem;
-    line-height: 1.7;
-    max-width: 550px;
-    margin: 0 auto;
-    background: rgba(0, 0, 0, 0.2);
-    padding: 16px 24px;
-    border-radius: 20px;
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(59, 130, 246, 0.15);
-}
-
-/* Buttons Section */
-.contact-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-bottom: 35px;
-    position: relative;
-    z-index: 1;
-}
-
-.btn-discord-contact,
-.btn-owner-contact {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 32px;
-    border-radius: 50px;
-    font-weight: 600;
-    font-size: 1rem;
-    text-decoration: none;
-    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-}
-
-.btn-discord-contact {
-    background: linear-gradient(135deg, #5865F2, #4752c4);
-    color: white;
-    border: none;
-    box-shadow: 0 4px 15px rgba(88, 101, 242, 0.3);
-}
-
-.btn-discord-contact::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 0;
-    height: 0;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.3);
-    transform: translate(-50%, -50%);
-    transition: width 0.6s, height 0.6s;
-}
-
-.btn-discord-contact:hover::before {
-    width: 300px;
-    height: 300px;
-}
-
-.btn-discord-contact:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px rgba(88, 101, 242, 0.5);
-}
-
-.btn-owner-contact {
-    background: transparent;
-    color: var(--text-primary);
-    border: 2px solid var(--accent-primary);
-    position: relative;
-    z-index: 1;
-}
-
-.btn-owner-contact::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 100%;
-    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-    transition: width 0.4s ease;
-    z-index: -1;
-    border-radius: 50px;
-}
-
-.btn-owner-contact:hover::before {
-    width: 100%;
-}
-
-.btn-owner-contact:hover {
-    color: white;
-    border-color: transparent;
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
-}
-
-.btn-discord-contact svg,
-.btn-owner-contact svg {
-    width: 20px;
-    height: 20px;
-    transition: transform 0.3s ease;
-}
-
-.btn-discord-contact:hover svg,
-.btn-owner-contact:hover svg {
-    transform: scale(1.1);
-}
-
-/* Info Box - Premium */
-.contact-info-box {
-    background: linear-gradient(135deg, rgba(0, 0, 0, 0.4), rgba(59, 130, 246, 0.05));
-    border-radius: 28px;
-    padding: 24px;
-    margin-top: 15px;
-    border: 1px solid rgba(59, 130, 246, 0.25);
-    backdrop-filter: blur(10px);
-    position: relative;
-    z-index: 1;
-    transition: all 0.3s ease;
-}
-
-.contact-info-box:hover {
-    border-color: rgba(59, 130, 246, 0.5);
-    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
-    transform: translateY(-2px);
-}
-
-.info-item {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    padding: 12px 0;
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    transition: all 0.3s ease;
-    border-bottom: 1px solid rgba(59, 130, 246, 0.1);
-}
-
-.info-item:last-child {
-    border-bottom: none;
-}
-
-.info-item:hover {
-    transform: translateX(5px);
-    color: var(--text-primary);
-}
-
-.info-icon {
-    font-size: 1.3rem;
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(59, 130, 246, 0.15);
-    border-radius: 12px;
-    transition: all 0.3s ease;
-}
-
-.info-item:hover .info-icon {
-    background: rgba(59, 130, 246, 0.3);
-    transform: scale(1.05);
-}
-
-.info-text {
-    color: var(--text-secondary);
-    font-weight: 500;
-    letter-spacing: 0.3px;
-}
-
-.info-item:hover .info-text {
-    color: var(--text-primary);
-}
-
-/* Animated Border for Contact Card */
-.content-card#contact {
-    position: relative;
-    overflow: hidden;
-}
-
-.content-card#contact::before {
-    content: '';
-    position: absolute;
-    top: -2px;
-    left: -2px;
-    right: -2px;
-    bottom: -2px;
-    background: linear-gradient(45deg, 
-        transparent 30%, 
-        var(--accent-primary) 50%, 
-        transparent 70%);
-    border-radius: 34px;
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    pointer-events: none;
-}
-
-.content-card#contact:hover::before {
-    opacity: 0.3;
-    animation: borderRotate 3s linear infinite;
-}
-
-@keyframes borderRotate {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(360deg);
-    }
-}
-
-/* Responsive for Contact Card */
-@media (max-width: 768px) {
-    .contact-icon-wrapper {
-        width: 80px;
-        height: 80px;
-    }
-    
-    .contact-icon-wrapper svg {
-        width: 40px;
-        height: 40px;
-    }
-    
-    .contact-notice {
-        font-size: 1.1rem;
-        padding: 8px 18px;
-    }
-    
-    .contact-description {
-        font-size: 0.9rem;
-        padding: 14px 20px;
-    }
-    
-    .contact-buttons {
-        gap: 15px;
-    }
-    
-    .btn-discord-contact,
-    .btn-owner-contact {
-        padding: 12px 24px;
-        font-size: 0.9rem;
-    }
-    
-    .info-item {
-        padding: 10px 0;
-    }
-    
-    .info-icon {
-        width: 32px;
-        height: 32px;
-        font-size: 1.1rem;
-    }
-}
-
-@media (max-width: 600px) {
-    .contact-buttons {
+/* Responsive */
+@media (max-width: 900px) {
+    .main-layout {
         flex-direction: column;
-        width: 100%;
+        padding: 16px;
     }
     
-    .btn-discord-contact,
-    .btn-owner-contact {
+    .sidebar {
         width: 100%;
+        height: auto;
+        position: relative;
+    }
+    
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
         justify-content: center;
     }
     
-    .info-item {
-        flex-direction: column;
-        gap: 8px;
-        text-align: center;
-        padding: 15px 0;
+    .card-inner {
+        padding: 24px;
     }
     
-    .contact-notice {
-        font-size: 1rem;
+    .project-card img {
+        height: 220px;
     }
     
-    .contact-description {
-        font-size: 0.85rem;
-    }
-    
-    .contact-info-box {
-        padding: 20px;
+    .project-card h3 {
+        font-size: 1.4rem;
     }
 }
 
-/* Dark Mode Enhancement */
-@media (prefers-color-scheme: dark) {
-    .contact-info-box {
-        background: linear-gradient(135deg, rgba(0, 0, 0, 0.5), rgba(59, 130, 246, 0.08));
+@media (max-width: 480px) {
+    .comment-form-row {
+        flex-direction: column;
     }
     
-    .contact-description {
-        background: rgba(0, 0, 0, 0.3);
+    .comment-submit {
+        padding: 12px;
+    }
+    
+    .profile-circle {
+        width: 110px;
+        height: 110px;
+    }
+    
+    .profile-name {
+        font-size: 1.6rem;
+    }
+    
+    .skills-grid {
+        grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
     }
 }
